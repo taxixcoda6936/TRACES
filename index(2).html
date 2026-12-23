@@ -1,0 +1,318 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BVE Route Generator</title><style>*{box-sizing:border-box} :root{color-scheme:dark;--bg:#111820;--panel:#19242f;--border:#32424f;--muted:#a3b1bf;--blue:#83c8ff}body{margin:0;font-family:system-ui,"Yu Gothic UI",sans-serif;font-size:16px;background:var(--bg);color:#e8eff5}header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:#19232d;border-bottom:1px solid var(--border);gap:16px}.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:19px;line-height:1.3}.brand small{display:block;color:var(--muted);font-weight:400;font-size:12px}.logo{display:grid;place-items:center;letter-spacing:-1px;background:#c5e9ff;color:#183648;width:40px;height:40px;border-radius:9px}.head-actions,.hrow{display:flex;gap:8px;align-items:center}button,input,select{font:inherit;color:inherit;border:1px solid var(--border);background:#22313e;border-radius:6px;padding:10px 12px;min-height:42px}button{cursor:pointer;font-size:14px;white-space:nowrap}button:hover{background:#34495b}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px}.primary{background:#93d1ff;color:#102737;border-color:#93d1ff;font-weight:700}.primary:hover{background:#b9e3ff}button:disabled{opacity:.5;cursor:default}input,select{width:100%;min-width:0;font-size:14px}input[type=file]{padding:8px;font-size:13px}.subhead{padding:13px 24px;display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--border);color:var(--muted);font-size:14px}.subhead input{max-width:300px;background:transparent;border-color:transparent;font-size:16px;font-weight:650;padding:7px}#sourceBadge{margin-left:auto}main{display:grid;grid-template-columns:132px minmax(300px,1fr) 330px;min-height:calc(100vh - 172px);gap:0}nav{background:#151f28;border-right:1px solid var(--border);padding:16px 9px;display:flex;flex-direction:column;gap:6px}nav button{font-size:14px;border-color:transparent;background:transparent;text-align:left;display:flex;gap:10px;align-items:center;padding:12px 9px;color:#b9c7d4}nav button span{font-size:21px;line-height:1;color:#9bacbb}nav button.active{background:#263c4d;color:#c5e9ff;border-color:#3d6179}.workspace{min-width:0;padding:18px 20px}.maphead{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.maphead h1{font-size:21px;margin:0}.maphead p{font-size:13px;color:var(--muted);margin:3px 0}.maptools{display:flex;align-items:center;gap:8px}.maptools select{max-width:170px}.mapwrap{height:clamp(380px,65vh,780px);position:relative;overflow:hidden;border:1px solid #405161;border-radius:9px;background:#18252f}#map{width:100%;height:100%;display:block;touch-action:none}.mapbuttons{position:absolute;top:12px;right:12px;display:flex;flex-direction:column;gap:5px}.mapbuttons button{background:#15232f;border-color:#566d81;min-width:43px;padding:7px}.legend{position:absolute;left:12px;bottom:12px;background:#14212bdd;padding:9px 12px;border-radius:6px;font-size:12px;color:#d6e4ee;display:flex;align-items:center;gap:7px}.dot{width:9px;height:9px;border-radius:50%;display:inline-block}.maintrack{background:#7dc8ff}.crossing{background:#ffd07b}.tunnel{background:#c8a5ff}.distance{display:flex;align-items:center;gap:10px;margin:12px 0;font-size:14px}.distance label{margin:0;white-space:nowrap}.distance input{max-width:112px}.distance button{margin-left:auto}aside{padding:20px 18px;background:var(--panel);border-left:1px solid var(--border);min-width:0}h2{font-size:20px;margin:0 0 10px}h3{font-size:15px;margin:0 0 10px}.desc{color:var(--muted);font-size:13px;line-height:1.65;margin:8px 0 13px}.group{border-top:1px solid var(--border);padding-top:15px;margin:18px 0}label{display:block;color:#bfcbd6;font-size:14px;margin:10px 0 6px}.full{width:100%;margin-top:7px}details{border-top:1px solid var(--border);padding:12px 0;margin:8px 0}summary{cursor:pointer;font-size:14px;color:#c6d5e2}#layers label{display:flex;align-items:center;gap:8px}#layers input{width:auto;min-height:0}#profile{display:block;width:100%;height:115px;margin-top:10px;background:#192630;border-radius:6px}footer{display:flex;gap:12px;padding:12px 24px;border-top:1px solid var(--border);font-size:12px;color:var(--muted);background:#19242f}footer #status{flex:1;color:#d4eaf9}a{color:#b0d9f9}#player iframe,video{width:100%;aspect-ratio:16/9;border:0;margin-top:10px;background:#0a1017}#marks{display:grid;gap:8px}.mark{padding:10px;background:#14202a;border:1px solid var(--border);border-radius:7px}.mark strong{font-size:14px}.mark .hrow{margin-top:6px}.mark input,.mark select{padding:6px;min-height:35px;font-size:13px}.mark button{min-height:35px;padding:6px 9px}.mark small{color:var(--muted);font-size:12px}.anchor{display:flex;align-items:center;justify-content:space-between;gap:7px;font-size:13px;padding:7px 0}.anchor button{padding:4px 8px;min-height:30px}pre{max-height:220px;overflow:auto;white-space:pre-wrap;font-size:12px} [hidden]{display:none!important}@media(max-width:1000px){main{grid-template-columns:106px minmax(0,1fr) 285px}.workspace{padding:12px}aside{padding:14px 12px}.maptools{flex-wrap:wrap;justify-content:flex-end}nav button{font-size:12px;gap:5px;padding:10px 5px}}@media(max-width:800px){header{height:auto;padding:12px;flex-wrap:wrap}.head-actions{flex-wrap:wrap}.subhead{padding:8px 12px;gap:6px;flex-wrap:wrap}main{display:flex;flex-direction:column}nav{flex-direction:row;overflow:auto;border-right:0;border-bottom:1px solid var(--border);padding:7px}nav button{font-size:13px;white-space:nowrap}.mapwrap{height:440px}aside{border-left:0;border-top:1px solid var(--border)}footer{flex-wrap:wrap;padding:12px}.maphead{flex-wrap:wrap}.distance{flex-wrap:wrap}}
+textarea,dialog{width:100%;background:var(--panel);color:inherit;border:1px solid var(--border);padding:10px;border-radius:8px}dialog{width:min(460px,95vw);padding:20px}dialog::backdrop{background:#06111aae}aside,nav{max-height:calc(100vh - 183px);overflow:auto}.mapwrap{height:calc(100vh - 385px);min-height:355px}.maptools{flex-wrap:wrap}.maphead h1{white-space:nowrap}#heights{max-height:160px;overflow:auto}footer{position:sticky;bottom:0;z-index:4}#status{overflow-wrap:anywhere}body.day{--bg:#eff3f7;--panel:white;--border:#b7c7d3;--muted:#425869;color:#193447;color-scheme:light}.day :is(header,nav,footer,button,input,select,.mark,#profile){background:#f9fbfe;color:#183047}.day :is(label,summary,#status){color:#315068}.day button:is(.active,.primary,:hover){background:#c5e9ff}#filename{overflow-wrap:anywhere}.distance{flex-wrap:wrap}#projectName{border:1px solid var(--border)}.mapwrap{background:#13222e}.day .mapwrap{background:#edf2f4}@media(max-width:800px){aside,nav{max-height:none}.mapwrap{height:45vh}footer a,footer span:last-child{display:none}}
+</style></head>
+<body><header><div class="brand"><span class="logo">BR</span><div>BVE Route Generator<small>ブラウザ版　路線制作</small></div></div><div class="head-actions"><button id="theme">配色</button><button id="history">履歴</button><button id="new">新規</button><button id="open">開く</button><input type="file" id="projectFile" accept=".json" hidden><button id="save">保存</button><button id="backup">JSON保存</button><button class="primary" id="export">BVE出力</button></div></header>
+<div class="subhead"><input id="projectName" aria-label="プロジェクト名"><span id="routeLength"></span><span id="sourceBadge"></span></div>
+<main><nav aria-label="作業工程"><button data-tab="route" class="active"><span>⌖</span>路線作成</button><button data-tab="video"><span>▶</span>映像同期</button><button data-tab="markers"><span>◈</span>マーク確認</button><button data-tab="terrain"><span>△</span>地形・景観</button><button data-tab="export"><span>⇩</span>出力設定</button></nav>
+<section class="workspace"><div class="maphead"><div><h1>路線図</h1><p>2D上面表示</p></div><div class="maptools"><select id="tool" aria-label="編集ツール"><option value="select">選択・移動</option><option value="vertex">線形を編集</option><option value="signal">信号機を配置</option><option value="pole">架線柱を配置</option><option value="crossing">踏切をマーク</option><option value="tunnel_start">トンネル入口</option><option value="tunnel_end">トンネル出口</option><option value="draw">線路を描く</option><option value="move">マークを移動</option><option value="split">線路を分割</option><option value="join">端点を結合</option></select><button id="cad">CAD表示</button><button id="undo" aria-label="元に戻す">元に戻す</button></div></div>
+<div class="mapwrap"><canvas id="map" aria-label="路線の上面図"></canvas><div class="mapbuttons"><button id="plus" aria-label="拡大">＋</button><button id="minus" aria-label="縮小">−</button><button id="fit">全体</button></div><div class="legend"><span class="dot maintrack"></span>自軌道 <span class="dot crossing"></span>踏切 <span class="dot tunnel"></span>トンネル</div></div>
+<div class="distance"><label for="distance">選択距離程</label><input id="distance" type="number" min="0" step=".01"><span>m</span><button id="seekFromMap">映像へ移動</button></div><details class="profile"><summary>縦断図・標高</summary><canvas id="profile"></canvas><div id=heights></div></details></section>
+<aside>
+<section data-panel="route"><h2>路線作成</h2><p class="desc">データはこのブラウザ内に保存されます。端末の移行やバックアップには「JSON保存」を使用してください。</p><div class="group"><h3>データ取得</h3><label for="bbox">取得範囲（南, 西, 北, 東）</label><input id="bbox" value="34.65,133.91,34.67,133.94"><button id="fetch" class="primary full">OpenStreetMap取得</button><details><summary>ファイルから取り込む</summary><label>GeoJSON / KML / CSV（経度,緯度）</label><input id="geo" type="file" accept=".geojson,.json,.csv,.kml"></details></div><div class="group"><h3>走行区間</h3><p class="desc">取得した線路上で始点・終点を選択すると経路を計算します。</p><button id="start" class="full">始点を選択</button><button id="end" class="full">終点を選択</button><button id="generate" class="full primary">線形を生成</button><label>初期距離程 m</label><input type=number id=base value=0><details><summary>線形・軌道設定</summary><label>軌間 mm</label><input type=number id=gauge><label>設定速度 km/h</label><input type=number id=speed><label>カント上限 mm</label><input type=number id=cap><label>軌道</label><select id=bed><option>木枕木</option><option>PC枕木</option><option>スラブ</option><option>直結</option><option>併用</option></select></details><button id="reverse" class="full">進行方向を反転</button></div><details><summary>表示レイヤー</summary><div id="layers"></div></details><button id="demo" class="full">サンプル路線を開く</button></section>
+<section data-panel="video" hidden><h2>前面展望・同期</h2><label>PC内の動画</label><small id="filename"></small><input type="file" id="videoFile" accept="video/*"><video id="localVideo" controls hidden></video><div class="group"><h3>距離程同期</h3><label>動画時間（秒）</label><input id="time" type="number" min="0" step=".1" value="0"><button id="capture" class="full">現在の動画時刻を取得</button><button id="anchor" class="full primary">選択地点を同期点に登録</button><div id="anchors"></div><p class="desc">2点以上の同期点の間を補間します。</p></div></section>
+<section data-panel="markers" hidden><h2>マーク確認</h2><div class="group"><h3>候補抽出</h3><button id="osmMarks" class="full primary">OSMから候補を抽出</button><label>映像検出CSV（秒,種別）</label><input type=file id=det accept=".csv"><p class=desc>同期点で距離に変換し、同種の地図候補と±5mで照合。映像AIは未搭載です。</p></div><div class="group"><h3>手動追加</h3><select id="kind"><option value="crossing">踏切</option><option value="tunnel_start">トンネル入口</option><option value="tunnel_end">トンネル出口</option><option value="signal">信号機</option><option value="pole">架線柱</option></select><button id="addMark" class="full">選択地点に追加</button></div><h3>候補・設備一覧 <span id="markCount"></span></h3><div id="marks"></div></section>
+<section data-panel="terrain" hidden><h2>地形・景観</h2><p class="desc">取得した建物輪郭、道路を表示し、国土地理院APIから地表標高を取得します。</p><button id="elev" class="full primary">標高を取得</button><label>景観範囲（左右 m）</label><input type=number id=width><button id="scene" class="full">景観 GeoJSONを出力</button><p class="desc">橋梁・トンネルでは地表と軌道の高さが異なります。建物は出力時に簡易な箱型にします。</p></section>
+<section data-panel="export" hidden><h2>出力設定</h2><p class="desc">BVE5・6向けの基本Mapファイルを生成します。曲線は近似値、信号機・架線柱・踏切は仮モデル、他の確定マークはコメントで出力します。</p><label>車両ファイルの相対パス</label><input id=vehicle><label>始発時刻</label><input type=time id=depart><label>駅と時刻（距離程,駅名,到着,出発）</label><textarea id=stations rows=5 placeholder="0,始発駅,08:00:00,08:00:20"></textarea><button id=auto>仮ダイヤ計算</button> <button id=timed>同期点から計算</button><button id="mapExport" class="full primary">BVE.zipをダウンロード</button><button id="jsonExport" class="full">プロジェクトJSON</button><button id="markerExport" class="full">マークJSON</button><details><summary>Mapプレビュー</summary><pre id="preview"></pre></details><p class="desc">車両は別途必要です。出力は試作です。</p></section>
+</aside></main><footer><span id="status" role="status">準備完了</span><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a><span>標高：国土地理院</span></footer><dialog id=dlg><button onclick="this.parentNode.close()" style="float:right">閉じる</button><h2 id=title></h2><div id=items></div></dialog><script>'use strict'
+const $=id=>document.getElementById(id),on=(id,f)=>$(id).onclick=f,note=t=>$('status').textContent=t,clone=structuredClone,video=$('localVideo'),cv=$('map'),pi=Math.PI,dist=(a,b)=>Math.hypot(b[0]-a[0],b[1]-a[1]),uid=()=>crypto.randomUUID().replaceAll('-','').slice(0,16)
+let p,id,old=[],future=[],pos=0,geo,view,pick='',pins=[],drag,cad=false,queue=Promise.resolve(),tab='route',layers={lines:true,marks:true,build:true,road:true,land:true},lastError=false
+const types={crossing:'踏切',platform_start:'ホーム始',platform_end:'ホーム終',switch:'分岐器',bridge_start:'高架始',bridge_end:'高架終',tunnel_start:'坑口始',tunnel_end:'坑口終',signal:'信号機',pole:'架線柱'}
+for(let k in types)if(!$('kind').querySelector('[value='+k+']'))$('kind').add(new Option(types[k],k))
+let dbPromise,ram=new Map(),temporary=false,stamp=0
+function database(){
+ if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
+ let req=indexedDB.open('BVE-workspace:'+location.pathname.replace(/index\.html$/,''),1)
+ req.onupgradeneeded=()=>req.result.createObjectStore('project')
+ req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)
+ }).catch(()=>{temporary=true;return null})
+ return dbPromise
+}
+async function storage(method,key,val){
+ let db=await database()
+ if(!db){if(method==='get')return clone(ram.get(key));if(method==='put')ram.set(key,clone(val));if(method==='delete')ram.delete(key);if(method==='getAllKeys')return [...ram.keys()];return}
+ return new Promise((ok,fail)=>{
+ let tx=db.transaction('project',method.startsWith('get')?'readonly':'readwrite'),o=tx.objectStore('project')
+ let req=method==='put'?o.put(val,key):method==='getAllKeys'?o.getAllKeys():o[method](key)
+ tx.oncomplete=()=>ok(req.result);tx.onabort=()=>fail(tx.error||Error('保存できません。JSONをダウンロードしてください'))
+ })
+}
+function makeZip(files){
+ const enc=new TextEncoder(),data=[],dir=[],table=Array.from({length:256},(_,v)=>{for(let j=0;j<8;j++)v=v&1?(v>>>1)^0xedb88320:v>>>1;return v})
+ let off=0,len=0,n=0
+ function pack(...args){let b=new Uint8Array(args.reduce((a,v)=>a+(Array.isArray(v)?4:2),0)),d=new DataView(b.buffer),i=0
+ for(let v of args){if(Array.isArray(v)){d.setUint32(i,v[0],true);i+=4}else{d.setUint16(i,v,true);i+=2}}return b}
+ for(let [name,s] of Object.entries(files)){
+ let file=enc.encode(s.replace(/\r?\n/g,'\r\n')),f=enc.encode(name),crc=-1
+ for(let v of file)crc=table[(crc^v)&255]^(crc>>>8)
+ let fields=[20,2048,0,0,33,[~crc],[file.length],[file.length],f.length,0],a=pack([0x04034b50],...fields),b=pack([0x02014b50],20,...fields,0,0,0,[0],[off])
+ data.push(a,f,file);dir.push(b,f);off+=a.length+f.length+file.length;len+=b.length+f.length;n++
+ }
+ if(n>=65535||off+len>=4294967295)throw Error('対象範囲を小さくしてください')
+ return new Blob([...data,...dir,pack([0x06054b50],0,0,n,n,[len],[off],0)],{type:'application/zip'})
+}
+async function api(op,x={}){
+ let key=x.id||id
+ if(op==='output'){
+ let link=document.createElement('a');link.href=URL.createObjectURL(makeZip(x.files));link.download='BVE.zip';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),60000);return 'BVE.zip'
+ }
+ if(op==='osm'){
+ let [s,w,n,e]=x.box
+ if(x.box.length!==4||!(n>s&&e>w&&n-s<=.081&&e-w<=.081&&s>=-90&&n<=90&&w>=-180&&e<=180))throw Error('各辺0.08度以内で指定してください')
+ let q='[out:json][timeout:45];('+['way[railway~"^(rail|tram|light_rail|subway|narrow_gauge|platform)$"]','node[railway~"^(switch|level_crossing|station|halt|tram_stop)$"]','way[building]','way[highway]','way[natural=water]','way[landuse~"forest|farmland|grass"]','way[leisure=park]','way[amenity=parking]'].map(v=>v+'('+x.box.join(',')+');').join('')+');out geom;'
+ try{let r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:new URLSearchParams({data:q})});if(!r.ok)throw Error();let j=await r.json();if(j.remark)throw Error();return j.elements}catch{throw Error('OSM取得失敗。範囲を小さくするかGeoJSONを読み込んでください')}
+ }
+ if(op==='height'){let a=[];for(let [lon,lat] of x.points){
+ let r=await fetch('https://cyberjapandata2.gsi.go.jp/general/dem/scripts/getelevation.php?lon='+lon+'&lat='+lat+'&outtype=JSON')
+ let h=(await r.json()).elevation;a.push(Number.isFinite(h)?h:null);await new Promise(r=>setTimeout(r,220))}return a}
+ if(op==='read')return (await storage('get',x.rev?key+'/'+x.rev:key)).p
+ let keys=await storage('getAllKeys')
+ if(op==='list'){let rows=await Promise.all(keys.filter(k=>!k.includes('/')).map(async k=>{let o=await storage('get',k);return [k,o.p.name,o.t]}));return rows.sort((a,b)=>b[2]-a[2])}
+ let revs=keys.filter(k=>k.startsWith(key+'/')).sort().reverse()
+ if(op==='history')return revs.map(k=>k.split('/')[1])
+ if(op==='save'){
+ let before=await storage('get',key);stamp=Math.max(Date.now(),stamp+1)
+ if(before&&JSON.stringify(before.p)!==JSON.stringify(x.p)){
+ for(let rev of revs.slice(29))await storage('delete',rev)
+ await storage('put',key+'/'+stamp+'000000',before)}
+ await storage('put',key,{p:x.p,t:stamp})
+ }
+}
+window.onunhandledrejection=e=>note('処理できませんでした　'+e.reason.message)
+function empty(){return {name:'新規路線',base:0,gauge:1067,speed:45,cap:105,bed:'PC枕木',vehicle:'Vehicle/vehicle.txt',depart:'08:00',stations:'',width:150,origin:[133.92,34.66],lines:[],route:[],marks:[],features:[],raw:[],anchors:[],heights:[],filename:'',box:$('bbox').value}}
+function sample(){
+ let a=empty(),r=Array.from({length:101},(_,i)=>[i*20,200*Math.tanh((i-48)/15)+i*2])
+ a.name='海岸線（架空サンプル）';a.route=r;a.lines=[r,r.map(([x,y])=>[x,y+12]),r.slice(8,34).map(([x,y],i)=>[x,y-37*Math.sin(i*pi/25)])]
+ a.heights=Array.from({length:21},(_,i)=>[i/20,8+4*Math.sin(i/4)+i*.5])
+ a.marks=[['crossing',340],['platform_start',780],['platform_end',895],['bridge_start',1450],['bridge_end',1830]].map(([type,d])=>({type,d,state:'候補',src:'地図'}))
+ a.stations='0,海岸町\n840,中央公園\n2000,山手'
+ for(let i=0;i<30;i++){let [x,y]=r[i*3+5];a.features.push({kind:'road',pts:[[x-60,y+200],[x+70,y-200]]})
+ for(let j of [-3,-2,2,3]){let u=y+42*j;a.features.push({kind:'build',pts:[[x,u],[x+36,u],[x+36,u+24],[x,u+24],[x,u]]})}}
+ return a
+}
+const settings=['base','gauge','speed','cap','bed','width','vehicle','depart','stations']
+function save(){
+ let snap={id,p:clone(p)}
+ queue=queue.then(()=>api('save',snap)).then(()=>{lastError=false;$('sourceBadge').textContent=temporary?'一時保存のみ・JSONを出力してください':'保存済み（このブラウザ）'}).catch(e=>{lastError=true;note('保存失敗 '+e.message);$('sourceBadge').textContent='未保存'})
+ return queue
+}
+function checkpoint(){old.push(clone(p));if(old.length>30)old.shift();future=[]}
+function modified(msg='変更を反映しました'){refresh();save();note(msg)}
+function restore(a,b){if(!a.length)return;b.push(clone(p));p=a.pop();pins=[];modified('履歴を適用');fit()}
+function begin(data,key=uid()){video.pause();video.removeAttribute('src');video.hidden=true;$('videoFile').value='';p=data;id=key;pos=0;old=[];future=[];pins=[];pick='';$('tool').value='select';refresh();fit();save();note('線路をクリックして距離程を選択。右クリックで編集メニュー')}
+function geometry(){
+ let r=p.route,d=[0];for(let i=1;i<r.length;i++)d.push(d.at(-1)+dist(r[i-1],r[i]))
+ geo={d,len:d.at(-1),r}
+}
+function at(d){let {r,len,d:s}=geo;if(!len)return r[0]||[0,0];d=Math.max(0,Math.min(len,d));let i=1;while(i<s.length-1&&s[i]<d)i++
+ return r[i-1].map((v,j)=>v+(r[i][j]-v)*(d-s[i-1])/(s[i]-s[i-1]||1))}
+function near(q){let best={err:Infinity,d:0};for(let i=1;i<geo.r.length;i++){
+ let a=geo.r[i-1],b=geo.r[i],u=b[0]-a[0],v=b[1]-a[1],t=Math.min(1,Math.max(0,((q[0]-a[0])*u+(q[1]-a[1])*v)/(u*u+v*v||1))),err=dist(q,[a[0]+u*t,a[1]+v*t])
+ if(err<best.err)best={d:geo.d[i-1]+dist(a,b)*t,err,i,side:Math.sign(v*(q[0]-a[0])-u*(q[1]-a[1]))}}
+ return best}
+function vertex(q){let best={err:Infinity};p.lines.forEach((l,j)=>l.forEach((a,i)=>{let err=dist(q,a);if(err<best.err)best={a,i,j,err}}));return best}
+function path(a,b){
+ let graph=new Map(),key=x=>x.join(',')
+ for(let l of p.lines)l.forEach((x,i)=>{let k=key(x);if(!graph.has(k))graph.set(k,[]);for(let y of [l[i-1],l[i+1]])if(y)graph.get(k).push([key(y),dist(x,y)])})
+ let start=key(a),goal=key(b),cost=new Map([[start,0]]),prev=new Map(),todo=[start]
+ while(todo.length){todo.sort((a,b)=>cost.get(b)-cost.get(a));let x=todo.pop()
+ if(x===goal){let r=[];while(x){r.push(x.split(',').map(Number));x=prev.get(x)}return r.reverse()}
+ for(let [y,d] of graph.get(x)||[]){let v=cost.get(x)+d;if(v<(cost.get(y)??Infinity)){cost.set(y,v);prev.set(y,x);todo.push(y)}}}
+ return []
+}
+function fit(){let r=p.route.length?p.route:p.lines.flat();let a=Infinity,b=-Infinity,c=Infinity,d=-Infinity
+ for(let [x,y] of r){a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,y);d=Math.max(d,y)}
+ view=r.length?[(a+b)/2,(c+d)/2,Math.min((cv.clientWidth-105)/Math.max(1,b-a),(cv.clientHeight-112)/Math.max(1,d-c),10)]:[0,0,1];draw()}
+function projectPoint([x,y]){return [cv.width/2+(x-view[0])*view[2],cv.height/2-(y-view[1])*view[2]]}
+function world(e){return [view[0]+(e.offsetX-cv.width/2)/view[2],view[1]-(e.offsetY-cv.height/2)/view[2]]}
+function canvas(c){c.width=c.clientWidth;c.height=c.clientHeight;return c.getContext('2d')}
+function draw(){
+ if(!view)return
+ let c=canvas(cv),s=view[2],day=document.body.classList.contains('day'),ink=day?'#1d3649':'#e1eef8',blue=day?'#036db9':'#77ceff'
+ function line(l,color,w=1,fill=false){c.beginPath();l.forEach((a,i)=>i?c.lineTo(...projectPoint(a)):c.moveTo(...projectPoint(a)));c.strokeStyle=color;c.lineWidth=w;c.stroke();if(fill){c.fillStyle=color;c.fill()}}
+ function dot(a,color,t='',radius=5){let [x,y]=projectPoint(a);c.fillStyle=color;c.beginPath();c.arc(x,y,radius,0,pi*2);c.fill();c.font='bold 13px sans-serif';c.fillStyle=ink;c.fillText(t,x+8,y-9)}
+ let grid=10**Math.ceil(Math.log10(34/s))*s;c.fillStyle=day?'#b7c5ce':'#344753'
+ let [ox,oy]=projectPoint([0,0]);for(let x=ox%grid;x<cv.width;x+=grid)for(let y=oy%grid;y<cv.height;y+=grid)c.fillRect(x,y,2,2)
+ if(!cad)for(let f of p.features)if(layers[f.kind])line(f.pts,f.kind==='road'?(day?'#bbc5ca':'#384b59'):f.kind==='land'?'#438d784f':day?'#d6e0e4':'#293b48',f.kind==='road'?4:1,f.kind!=='road')
+ if(layers.lines)p.lines.forEach(l=>line(l,day?'#657f91':'#8ca4b7',2))
+ let gauge=p.gauge/1000
+ if(gauge*s<5)line(p.route,blue,3)
+ else for(let i=1;i<p.route.length;i++){
+ let a=p.route[i-1],b=p.route[i],L=dist(a,b)||1,u=(b[1]-a[1])/L,v=(a[0]-b[0])/L,side=(t,k)=>[a[0]-v*t+k*u,a[1]+u*t+k*v]
+ line([a,b],day?'#c4cdd3':'#40505a',s*3)
+ if(s>7)for(let t=0;t<L;t+=.65)line([side(t,-1.2),side(t,1.2)],'#8d806d',s*.2)
+ for(let k of [gauge/2,-gauge/2])line([side(0,k),side(L,k)],blue,2)}
+ if($('tool').value==='vertex')p.lines.flat().forEach(a=>dot(a,ink,'',3))
+ if(geo.len){dot(at(0),blue,'始点');dot(at(geo.len),blue,'終点')
+ if(layers.marks)p.marks.filter(m=>m.state!=='除外').forEach(m=>dot(at(m.d),m.type==='crossing'?'#f6af41':m.type.startsWith('tunnel')?'#b08cf2':'#47c4a4',types[m.type]+(m.state==='候補'?' ?':'')))
+ dot(at(pos),ink,'',8);dot(at(pos),'#1377b1','',5)}
+ pins.forEach((q,i)=>dot(q,'#ff9357',i?'B':'A',7))
+ c.fillStyle=ink;c.font='13px sans-serif';c.fillText('N ↑',16,24);c.fillText(Math.round(100/s)+' m',16,49);c.fillRect(16,54,100,2)
+ if(!p.lines.length)c.fillText('取得・読込または「線路を描く」で開始',20,cv.height/2)
+ let h=$('profile');if(h.clientWidth){let x=canvas(h);x.fillStyle=ink;if(!p.heights.length)x.fillText('地形・景観で標高を取得してください',15,35)
+ let z=p.heights.map(a=>a[1]),lo=Math.min(...z),hi=Math.max(...z);x.strokeStyle=blue;x.beginPath();p.heights.forEach(([f,v])=>x.lineTo(f*h.width,100-85*(v-lo)/(hi-lo||1)));x.stroke();x.fillRect(h.width*pos/(geo.len||1),0,2,h.height)}
+}
+function choose(d){pos=Math.min(geo.len,Math.max(0,d||0));$('distance').value=(pos+p.base).toFixed(2);draw()}
+function button(label,f){let b=document.createElement('button');b.textContent=label;b.onclick=f;return b}
+function menu(title,opts){$('title').textContent=title;$('items').replaceChildren();for(let [t,f] of opts){let b=button(t,()=>{$('dlg').close();f()});b.className='full';$('items').append(b)}$('dlg').showModal()}
+function switchTo(t){tab=t;document.querySelectorAll('[data-panel]').forEach(x=>x.hidden=x.dataset.panel!==t);document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));pick='';draw()}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>switchTo(b.dataset.tab))
+function refresh(){
+ geometry();$('projectName').value=p.name;$('bbox').value=p.box;$('filename').textContent=p.filename&&video.hidden?'再選択　'+p.filename:p.filename
+ settings.forEach(k=>$(k).value=p[k]);$('routeLength').textContent=(geo.len/1000).toFixed(3)+' km'
+ $('undo').disabled=!old.length
+ $('markCount').textContent=p.marks.length;$('marks').replaceChildren(...p.marks.map((m,i)=>{
+ let b=document.createElement('div');b.className='mark';b.innerHTML='<strong></strong> <small></small><div class=hrow><input type=number step=.1 aria-label=距離程><select aria-label=状態><option>候補</option><option>確定</option><option>除外</option></select></div>'
+ b.children[0].textContent=types[m.type];b.children[1].textContent=m.src
+ let r=b.lastChild,a=r.children[0],s=r.children[1];a.value=(m.d+p.base).toFixed(1);s.value=m.state
+ a.onchange=()=>{checkpoint();m.d=Math.min(geo.len,Math.max(0,+a.value-p.base));modified()};s.onchange=()=>{checkpoint();m.state=s.value;modified()}
+ r.append(button('表示',()=>{view=[...at(m.d),view[2]];choose(m.d)}),button('削除',()=>{checkpoint();p.marks.splice(i,1);modified()}));return b}))
+ $('anchors').replaceChildren(...p.anchors.map(([t,d],i)=>{let r=document.createElement('div');r.className='anchor';r.textContent=t.toFixed(1)+'秒　'+(d+p.base).toFixed(1)+' m';r.append(button('削除',()=>{checkpoint();p.anchors.splice(i,1);modified()}));return r}))
+ $('heights').replaceChildren(...p.heights.map(([f,h],i)=>{let a=p.heights[i-1],b=button((p.base+f*geo.len).toFixed(1)+' m　標高 '+h.toFixed(2)+' m　'+(a?((h-a[1])*1000/((f-a[0])*geo.len)).toFixed(1)+'‰':''),()=>choose(f*geo.len));b.className='full';return b}))
+ $('preview').textContent=curves();choose(pos)
+}
+function resetRoute(r){p.route=r;p.drawn=false;p.heights=[];p.anchors=[];p.marks=[];p.stations='';pins=[];pos=0}
+function add(type,d=pos,src='手動',state='確定'){if(!geo.len)return note('先に経路を生成してください');checkpoint();p.marks.push({type,d,src,state});modified(types[type]+'を登録')}
+function zoom(f){view[2]=Math.min(75,Math.max(.001,view[2]*f));draw()}
+on('plus',()=>zoom(1.5));on('minus',()=>zoom(1/1.5));on('fit',fit);on('undo',()=>restore(old,future))
+on('theme',()=>{document.body.classList.toggle('day');draw()});on('cad',()=>{cad=!cad;$('cad').textContent=cad?'地図表示':'CAD表示';draw()})
+$('tool').onchange=()=>{pick='';pins=[];draw();note('線路を描く場合は順番にクリック。終了は選択・移動へ')}
+cv.onwheel=e=>{e.preventDefault();let q=world(e);zoom(e.deltaY>0?.8:1.25);let b=world(e);view[0]+=q[0]-b[0];view[1]+=q[1]-b[1];draw()}
+cv.onpointerdown=e=>{if(e.button)return;cv.setPointerCapture(e.pointerId);let q=world(e),v=vertex(q),mode=pick||$('tool').value
+ drag={q,v,mode,x:e.offsetX,y:e.offsetY,start:[...view]}
+ if(mode==='move')drag.m=p.marks.find(m=>dist(q,at(m.d))*view[2]<14)}
+cv.onpointermove=e=>{if(!drag)return;let x=e.offsetX-drag.x,y=e.offsetY-drag.y;if(Math.hypot(x,y)<3&&!drag.moved)return
+ let {mode,start,v,m}=drag
+ if(!drag.moved&&(mode==='vertex'||mode==='move'))checkpoint()
+ drag.moved=true
+ if(mode==='select'){view=[start[0]-x/start[2],start[1]+y/start[2],start[2]]}
+ if(mode==='move'&&m)m.d=near(world(e)).d
+ if(mode==='vertex'&&v.err*view[2]<15){let q=world(e),key=v.a.join();for(let l of [...p.lines,p.route])l.forEach((a,i)=>{if(a.join()===key)l[i]=q});v.a=q;geometry();p.heights=[]}
+ draw()}
+cv.onpointerup=e=>{if(!drag)return;let {mode,v,q,moved}=drag;drag=null
+ if(moved){if(['move','vertex'].includes(mode))modified('編集後は距離程・同期点を再確認してください');return}
+ if(mode==='start'||mode==='end'){if(!v.a)return note('線路がありません');pins[mode==='start'?0:1]=v.a;pick='';draw();note('地点を設定しました');return}
+ if(mode==='draw'){checkpoint();if(!p.drawn&&p.route.length)p.lines=p.lines.filter(l=>JSON.stringify(l)!==JSON.stringify(p.route));p.route.push(q);p.lines=[p.route.slice(),...p.lines.filter((_,i)=>i>0||!p.drawn)];p.drawn=true;p.heights=[];modified();return}
+ if(mode==='split'&&v.a){let l=p.lines[v.j];if(!v.i||v.i===l.length-1)return note('線路の途中の頂点を指定してください');checkpoint();p.drawn=false;p.lines.splice(v.j,1,l.slice(0,v.i+1),l.slice(v.i));modified('線路データを分割。自軌道は維持');return}
+ if(mode==='join'&&v.a){let ends=p.lines.flatMap(l=>[l[0],l.at(-1)]).sort((a,b)=>dist(a,q)-dist(b,q));if(!pins.length){pins=[ends[0]];draw();return note('接続先の端点をクリック')}checkpoint();p.lines.push([pins[0],ends[0]]);pins=[];modified('端点を接続。経路を再生成してください');return}
+ choose(near(q).d);if(Object.hasOwn(types,mode))add(mode)}
+cv.onpointercancel=()=>{drag=null;refresh()}
+cv.oncontextmenu=e=>{e.preventDefault();choose(near(world(e)).d);menu((p.base+pos).toFixed(1)+' m',[['信号機を配置',()=>add('signal')],['架線柱を配置',()=>add('pole')],['踏切を配置',()=>add('crossing')],['映像同期',()=>switchTo('video')],['やり直す',()=>restore(future,old)]])}
+for(let k of ['start','end'])on(k,()=>{pick=k;note('路線図で'+(k==='start'?'始点':'終点')+'をクリック')})
+on('generate',()=>{if(!pins[0]||!pins[1])return note('始点・終点を選択してください')
+ let r=path(...pins);if(r.length<2)return note('接続経路なし。別の線路端点を選んでください')
+ if(geo.len&&!confirm('経路を置換し、マーク・標高・駅・同期点をリセットしますか？'))return
+ checkpoint();resetRoute(r);modified('経路を生成しました');fit()})
+on('reverse',()=>{if(!confirm('反転すると同期点・駅時刻をリセットします。続行しますか？'))return;checkpoint();p.route=p.route.slice().reverse();p.heights=p.heights.reverse().map(([f,h])=>[1-f,h]);p.marks.forEach(m=>{m.d=geo.len-m.d;m.type=m.type.replace(/_(start|end)$/,(_,s)=>s==='start'?'_end':'_start')});p.anchors=[];p.stations='';modified()})
+$('distance').onchange=e=>choose(+e.target.value-p.base);$('profile').onclick=e=>choose(e.offsetX/$('profile').width*geo.len);document.querySelector('.profile').ontoggle=draw
+settings.forEach(k=>$(k).onchange=()=>{let v=$(k).value;if(typeof p[k]==='number'){v=+v;if(!Number.isFinite(v)||v<(k==='base'||k==='cap'?0:1)){refresh();return}}checkpoint();if(k==='base'&&p.stations.trim())p.stations=p.stations.split('\n').map(r=>r.replace(/^[0-9.]+/,n=>String(+n+v-p.base))).join('\n');p[k]=v;modified()})
+$('projectName').onchange=e=>{checkpoint();p.name=e.target.value.trim()||'新規路線';modified()}
+;['他軌道','設備・候補','建物','道路','土地利用'].forEach((t,i)=>{let l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=true;c.onchange=()=>{layers[Object.keys(layers)[i]]=c.checked;draw()};l.append(c,t);$('layers').append(l)})
+on('save',async()=>{await save();if(!lastError)note(temporary?'一時保存のみ。JSONを出力してください':'このブラウザに保存しました')})
+on('new',()=>begin(empty()));on('demo',()=>begin(sample()));on('export',()=>switchTo('export'))
+on('history',async()=>{await queue;let r=await api('history');menu('保存履歴',r.length?r.map(x=>[new Date(+x/1e6).toLocaleString()+' に復元',async()=>{let a=await api('read',{rev:x});checkpoint();p=a;modified('復元しました');fit()}]):[['まだ履歴はありません',()=>{}]])})
+on('open',async()=>{await queue;menu('プロジェクト', [...(await api('list')).map(([key,t])=>[t+'　'+key.slice(0,5),async()=>begin(await api('read',{id:key}),key)]),['JSONから新規作成',()=>$('projectFile').click()]])})
+$('projectFile').onchange=async e=>{let a=JSON.parse(await e.target.files[0].text());if(!a.lines||!a.marks||!a.origin)throw Error('この版のJSONを指定してください');begin(a)}
+document.onkeydown=e=>{if(e.ctrlKey){let k=e.key.toLowerCase();if(k==='s'){e.preventDefault();$('save').click()}if(!/INPUT|TEXTAREA/.test(e.target.tagName)&&['z','y'].includes(k)){e.preventDefault();k==='z'?restore(old,future):restore(future,old)}}}
+function xy([x,y]){return [(x-p.origin[0])*111320*Math.cos(p.origin[1]*pi/180),(y-p.origin[1])*111320]}
+function ll([x,y]){return [p.origin[0]+x/111320/Math.cos(p.origin[1]*pi/180),p.origin[1]+y/111320]}
+function loadLines(lines,features=[],raw=[],box=p.box){
+ lines=lines.filter(l=>l.length>1);if(!lines.length||lines.flat().some(a=>a.length<2||!a.every(Number.isFinite)||Math.abs(a[0])>180||Math.abs(a[1])>90))throw Error('線路の経緯度を確認してください')
+ if(p.lines.length&&!confirm('現在の線路・景観・マーク・同期点を置換しますか？'))return
+ checkpoint();p.origin=lines[0][0];p.lines=lines.map(l=>l.map(xy));p.drawn=false;p.features=features.map(f=>({...f,pts:f.pts.map(xy)}));p.raw=raw;p.box=box;resetRoute(p.lines.length===1?p.lines[0].slice():[]);modified(lines.length+'本を読込。始点と終点を指定してください');fit()}
+$('geo').onchange=async e=>{let f=e.target.files[0],s=await f.text(),l=[]
+ if(/csv$/i.test(f.name))l=[s.trim().split(/\r?\n/).map(x=>x.split(',').slice(0,2).map(Number)).filter(a=>a.every(Number.isFinite))]
+ else if(/kml$/i.test(f.name))l=Array.from(new DOMParser().parseFromString(s,'text/xml').querySelectorAll('LineString coordinates'),n=>n.textContent.trim().split(/\s+/).map(q=>q.split(',').slice(0,2).map(Number)))
+ else{let j=JSON.parse(s);for(let a of j.features||[j]){let g=a.geometry||a;if(g.type==='LineString')l.push(g.coordinates);if(g.type==='MultiLineString')l.push(...g.coordinates)}}
+ loadLines(l);e.target.value=''}
+on('fetch',async()=>{let box=$('bbox').value,key=id;note('OSMを取得中…');let els=await api('osm',{box:box.split(',')}),lines=[],features=[],raw=[]
+ if(id!==key)return
+ for(let e of els){let t=e.tags||{},pts=(e.geometry||[e]).filter(Boolean).map(a=>[a.lon,a.lat])
+ if(['rail','light_rail','narrow_gauge','tram','subway'].includes(t.railway))lines.push(pts)
+ else if(!t.railway)features.push({kind:t.building?'build':t.highway?'road':'land',pts,t})
+ if(t.railway)raw.push({t,pts})}
+ loadLines(lines,features,raw,box)})
+on('osmMarks',()=>{if(!geo.len)return note('先に線形を生成してください');checkpoint()
+ function insert(type,q){if(q.err<=18&&!p.marks.some(m=>m.type===type&&Math.abs(m.d-q.d)<=5))p.marks.push({type,d:q.d,src:'地図',state:'候補'})}
+ for(let {t,pts} of p.raw){let a=pts.map(x=>near(xy(x))).sort((a,b)=>a.d-b.d),kind=t.railway==='platform'?'platform':t.tunnel&&t.tunnel!=='no'?'tunnel':t.bridge&&t.bridge!=='no'?'bridge':''
+ if(t.railway==='level_crossing'||t.railway==='switch')insert(t.railway==='switch'?'switch':'crossing',a[0])
+ if(kind&&a.length>1){insert(kind+'_start',a[0]);insert(kind+'_end',a.at(-1))}}
+ modified('地図候補を抽出。橋梁を高架候補に含めています')})
+on('addMark',()=>add($('kind').value))
+$('videoFile').onchange=e=>{let f=e.target.files[0];if(video.src)URL.revokeObjectURL(video.src);video.src=URL.createObjectURL(f);video.hidden=false;checkpoint();p.filename=f.name;modified('動画はコピーしません。再起動時に再選択してください')}
+function interp(v,i){let a=p.anchors;for(let j=1;j<a.length;j++){let x=a[j-1],y=a[j];if(x[i]<=v&&v<=y[i])return x[1-i]+(y[1-i]-x[1-i])*(v-x[i])/(y[i]-x[i]||1)}return null}
+on('capture',()=>$('time').value=video.currentTime.toFixed(2))
+on('anchor',()=>{let t=+$('time').value,a=p.anchors.filter(x=>x[0]!==t).concat([[t,pos]]).sort((a,b)=>a[0]-b[0]);if(t<0||a.some((x,i)=>i&&x[1]<a[i-1][1]))return note('同期点は時間と距離の順に指定してください');checkpoint();p.anchors=a;modified()})
+video.ontimeupdate=()=>{let d=interp(video.currentTime,0);if(d!==null)choose(d)}
+on('seekFromMap',()=>{switchTo('video');let t=interp(pos,1);if(t===null||video.hidden)return note('動画と選択地点を挟む同期点を指定してください');video.currentTime=t})
+$('det').onchange=async e=>{if(p.anchors.length<2)return note('先に同期点を登録してください');let rows=await e.target.files[0].text();checkpoint()
+ for(let row of rows.trim().split(/\r?\n/)){let [s,type]=row.trim().split(','),d=interp(+s,0);if(d===null||!['switch','crossing','platform_start','platform_end','bridge_start','bridge_end'].includes(type))continue
+ let a=p.marks.filter(m=>m.type===type&&m.src==='地図'&&m.state==='候補'&&Math.abs(m.d-d)<=5)
+ if(a.length===1)Object.assign(a[0],{state:'確定',src:'照合済'})
+ else p.marks.push({type,d,src:'映像CSV',state:'候補'})}
+ modified('照合完了。単独一致のみ確定');e.target.value=''}
+on('elev',async()=>{if(!geo.len)return;let key=JSON.stringify(p.route),n=Math.min(40,Math.ceil(geo.len/50));note('地表標高を取得中…');let z=await api('height',{points:Array.from({length:n+1},(_,i)=>ll(at(i*geo.len/n)))})
+ if(key!==JSON.stringify(p.route)||z.includes(null))return note('標高が欠測または路線変更。更新を中止しました')
+ let mask=i=>p.marks.some(m=>m.state==='確定'&&['bridge_start','tunnel_start'].includes(m.type)&&m.d<i*geo.len/n&&p.marks.some(b=>b.type===m.type.replace('start','end')&&b.state==='確定'&&b.d>i*geo.len/n&&!p.marks.some(c=>c.type===b.type&&c.d>m.d&&c.d<b.d)))
+ for(let i=1;i<n;i++)if(mask(i)){let j=i+1;while(j<n&&mask(j))j++;z[i]=z[i-1]+(z[j]-z[i-1])/(j-i+1)}
+ checkpoint();p.heights=z.map((h,i)=>[i/n,(2*h+(z[i-1]??h)+(z[i+1]??h))/4]);document.querySelector('.profile').open=true;modified('標高を平滑化しました')})
+function download(name,obj){let a=document.createElement('a');a.download=name;a.href=URL.createObjectURL(new Blob([JSON.stringify(obj)]));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+on('scene',()=>download('scene.geojson',{type:'FeatureCollection',features:p.features.filter(f=>f.pts.some(x=>near(x).err<=p.width)).map(f=>({type:'Feature',properties:f.t||{},geometry:{type:'LineString',coordinates:f.pts.map(ll)}}))}))
+on('jsonExport',()=>download('project.json',p));on('markerExport',()=>download('marks.json',p.marks.map(m=>({...m,d:m.d+p.base}))))
+const head='BveTs Map 2.02:utf-8\n',fmt=d=>(p.base+d).toFixed(3)+'; '
+function curves(){
+ let s=head+fmt(0)+'Curve.SetGauge('+p.gauge/1000+');\n',last=0
+ for(let i=1;i<geo.r.length-1;i++){
+ let [a,b,c]=geo.r.slice(i-1,i+2),x=b[0]-a[0],y=b[1]-a[1],u=c[0]-b[0],v=c[1]-b[1],theta=Math.atan2(y*u-x*v,x*u+y*v)
+ let r=Math.abs(theta)<.00001?0:Math.sign(theta)*Math.max(5,5*Math.round((geo.d[i+1]-geo.d[i-1])/10/Math.abs(theta)))
+ if(last!==r){let cant=Math.sign(r)*Math.min(p.cap,p.gauge*(p.speed/3.6)**2/(9.81*Math.abs(r)))/1000
+ s+=fmt((geo.d[i-1]+geo.d[i])/2)+(r?'Curve.Begin('+r+', '+cant.toFixed(4)+');':'Curve.End();')+'\n';last=r}}
+ if(last)s+=fmt((geo.d.at(-2)+geo.len)/2)+'Curve.End();\n';return s}
+function mesh(boxes){
+ let text='xof 0303txt 0032\n'
+ boxes.forEach(([x,y,z,w,h,l,col],i)=>{
+ let pts=[[x,y,z],[x+w,y,z],[x+w,y+h,z],[x,y+h,z],[x,y,z+l],[x+w,y,z+l],[x+w,y+h,z+l],[x,y+h,z+l]]
+ text+='Mesh part'+i+' {\n8;\n'+pts.map(a=>a.map(n=>n.toFixed(4)).join(';')+';').join(',\n')+';\n6;\n4;0,3,2,1;,4;4,5,6,7;,4;0,1,5,4;,4;3,7,6,2;,4;0,4,7,3;,4;1,2,6,5;;\nMeshMaterialList {1;6;0,0,0,0,0,0;; Material { '+col+';1.0;; 1.0; 0.0;0.0;0.0;; 0.0;0.0;0.0;; } }\n}\n'})
+ return text}
+function rail(){let boxes=[[-1.6,-.32,0,3.2,.12,5,p.bed==='併用'?'0.52;0.52;0.54':'0.33;0.32;0.31']]
+ if(p.bed.endsWith('枕木'))for(let i=0;i<8;i++)boxes.push([-1.15,-.2,i*.625,2.3,.1,.22,p.bed==='木枕木'?'0.30;0.19;0.10':'0.56;0.55;0.51'])
+ else boxes.push([-1.35,-.2,0,2.7,.1,5,'0.52;0.53;0.52'])
+ for(let x of [-1,1])boxes.push([x*(p.gauge/2000+.034)-.034,-.1,0,.068,.1,5,'0.70;0.72;0.72'])
+ return mesh(boxes)}
+function timetable(mode){
+ let [h,m]=p.depart.split(':').map(Number),t=h*3600+m*60,clock=v=>new Date(Math.round(v)*1000).toISOString().slice(11,19)
+ let rows=(p.stations.trim()||p.base+',始発駅\n'+(p.base+geo.len).toFixed(2)+',終着駅').split(/\r?\n/)
+ return rows.map((row,i)=>{let [s,name,a,b]=row.split(','),d=+s-p.base
+ if(!Number.isFinite(d)||d<0||d>geo.len+.01||!name||i&&+s<=parseFloat(rows[i-1]))throw Error('駅の距離程・順序を確認してください')
+ let arr=t+d*3.6/p.speed+20*i,dep=arr+20
+ if(mode==='video'){let v=interp(d,1);if(v===null)throw Error('全駅を挟む同期点が必要です');arr=t+v;dep=t+Math.max(v,...p.anchors.filter(q=>Math.abs(q[1]-d)<.1).map(q=>q[0]))}
+ return [+s,name,(!mode&&a)||clock(arr),(!mode&&b)||clock(dep)]})}
+for(let k of ['auto','timed'])on(k,async()=>{let a=timetable(k==='auto'?'auto':'video');checkpoint();p.stations=a.map(r=>r.join(',')).join('\n');modified()})
+function output(){
+ if(p.marks.some(m=>m.state==='確定'&&m.d>geo.len+.01))throw Error('終点を超えたマークを移動または削除してください')
+ if(!geo.len)throw Error('経路がありません')
+ let stations=timetable(),files={'Curve.txt':curves(),'Rail.x':rail(),'Structure.csv':'BveTs Structure List 2.00:utf-8\nrail,Rail.x\n','Scenario.txt':'BveTs Scenario 2.00:utf-8\nTitle = '+p.name+'\nRoute = Map.txt\nRouteTitle = '+p.name+'\nVehicle = '+p.vehicle+'\nVehicleTitle = Test\n','Station.csv':'BveTs Station List 2.00:utf-8\n','Stations.txt':head,'Gradient.txt':head,'Equipment.txt':head,'Tracks.txt':head,'Scenery.txt':head}
+ stations.forEach(([s,name,a,b],i)=>{files['Station.csv']+=['s'+i,name,a,b,0,a,0,0,1,'','',0,0].join(',')+'\n';files['Stations.txt']+=s+"; Station['s"+i+"'].Put(-1,-2,2);\n"})
+ p.heights.slice(1).forEach(([f,h],i)=>{let [a,z]=p.heights[i];files['Gradient.txt']+=fmt(a*geo.len)+'Gradient.Begin('+((h-z)*1000/((f-a)*geo.len)).toFixed(3)+');\n'})
+ function repeat(key,track,a,b){return fmt(a)+"Repeater['"+key+"'].Begin0("+track+",3,5,5,'rail');\n"+fmt(b)+"Repeater['"+key+"'].End();\n"}
+ files['Tracks.txt']+=repeat('main',0,0,geo.len)
+ p.lines.forEach((l,i)=>{let a=l.map(near).filter(q=>q.err<p.width).sort((a,b)=>a.d-b.d);if(a.length<2||a.every(q=>q.err<.3)||a.at(-1).d-a[0].d<3)return
+ let key="'t"+i+"'";for(let q of a)files['Tracks.txt']+=fmt(q.d)+'Track['+key+'].Position('+(q.err*q.side).toFixed(3)+',0);\n'
+ files['Tracks.txt']+=repeat('side'+i,key,a[0].d,a.at(-1).d)})
+ function model(key,boxes){files[key+'.x']=mesh(boxes);files['Structure.csv']+=key+','+key+'.x\n'}
+ function put(file,key,d,x){files[file+'.txt']+=fmt(d)+"Structure['"+key+"'].Put(0,"+x+",0,0,0,0,0,1,0);\n"}
+ model('pole',[[-.1,0,0,.2,6,.2,'0.5;0.5;0.5']]);model('signal',[[-.07,0,0,.14,3,.14,'0.5;0.5;0.5'],[-.25,3,0,.5,1,.25,'0.12;0.12;0.12']]);model('crossing',[[-4,-.09,-2,8,.08,4,'0.44;0.44;0.44']])
+ for(let m of p.marks.filter(m=>m.state==='確定')){if(['pole','signal','crossing'].includes(m.type))put('Equipment',m.type,m.d,m.type==='crossing'?0:-3);else files['Equipment.txt']+=fmt(m.d)+'# '+m.type+'\n'}
+ let i=0
+ for(let f of p.features.filter(f=>f.kind==='build')){
+ let q=near(f.pts[0]);if(q.err>p.width||q.err<6)continue
+ let h=Math.max(2,Math.min(300,parseFloat(f.t?.height)||3*Number(f.t?.['building:levels'])||9)),key='house'+i++
+ let w=Math.min(80,Math.max(3,dist(f.pts[0],f.pts[1]||f.pts[0]))),l=Math.min(80,Math.max(3,dist(f.pts[1]||f.pts[0],f.pts[2]||f.pts[0])))
+ model(key,[[q.side<0?-w:0,0,0,w,h,l,'0.72;0.71;0.68']]);put('Scenery',key,q.d,(q.err*q.side).toFixed(2))}
+ files['Map.txt']=head+"Structure.Load('Structure.csv');\nStation.Load('Station.csv');\n"+['Curve','Gradient','Tracks','Stations','Equipment','Scenery'].map(k=>"include '"+k+".txt';").join('\n')+'\n'+fmt(geo.len)+'\n'
+ files['Credits.txt']='Map data if imported: © OpenStreetMap contributors (ODbL) https://www.openstreetmap.org/copyright\n標高取得時の出典：国土地理院（加工）\n'
+ return files}
+on('mapExport',async()=>{let files=output();await api('output',{files});note('BVE.zip のダウンロードを開始しました')})
+on('backup',() => download('project.json',p))
+window.onresize=()=>fit()
+;(async()=>{let a=await api('list');if(a.length)begin(await api('read',{id:a[0][0]}),a[0][0]);else begin(sample())})()
+</script></body></html>
